@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="signup style.css">
+    <title>Signup</title>
+</head>
+<body>
+    <div class="signup-box">
+        <form action="signup.php" method="POST" onsubmit="return validate()">
+            <div class="signup-header">
+                <header>Signup here...</header>
+            </div>
+            <div class="input-box">
+                <input required class="input-field" type="text" name="username" placeholder="Enter username" autocomplete="off">
+            </div>
+            <div class="input-box">
+                <input required class="input-field" type="password" name="password1" placeholder="Enter password" autocomplete="off" id="pass1">
+            </div>
+            <div class="input-box">
+                <input required class="input-field" type="password" name="password2" placeholder="Re-type password" autocomplete="off" id="pass2">
+            </div>
+            <div class="input-box">
+                <select required name="usertype" class="input-select">
+                    <option value="Vendor">Vendor</option>
+                    <option value="Customer">Customer</option>
+                </select>
+            </div>
+            <div class="input-submit">
+                <button type="submit" class="submit-btn">Signup</button>
+            </div>
+            <div class="sign-up-link">
+                <p>Already have an account? <a href="login.html">Login</a></p>
+            </div>
+        </form>
+    </div>
+    <script>
+        function validate() {
+            let pass1Obj = document.getElementById("pass1");
+            let pass2Obj = document.getElementById("pass2");
+
+            if (pass1Obj.value === pass2Obj.value) {
+                return true;
+            } else {
+                alert("Password Mismatch");
+                return false;
+            }
+        }
+    </script>
+</body>
+</html>
